@@ -5,10 +5,13 @@ As an example, PREFIX+V is CTRL+A (release) Shift+V (release), PREFIX+c is CTRL+
 ## Config File
 I try to keep it uncluttered and well documented so that every possible line is easy to understand what is being preformed.
 
-## Starting to use TMux
-After logging into the development server (ttsbx003) and switching user to tcadmin (dzdo -u tcadmin -i).
-You simply execute the script in your home directory "tmux_login.sh"
-This will create a tmux session with your userid as the session id (you'll see your userid in the bottom left of the screen)
+### Getting Started With TMux
+Open a terminal, and enter `tmux new -s SESSION` this will create a new session with the name SESSION
+You can also clone an existing session into a new session by entering `tmux new -s NEW_SESSION -t OTHER_SESSION` this will create a new session with the name "NEW_SESSION" but it will be cloned (windows and panes) from the existing session "OTHER_SESSION".
+
+### Reattaching to an existing Session
+Open a terminal, and enter `tmux ls`, this will show all running tmux sessions, if it says that it cannot connect to server, this means that you have no running tmux sessions. 
+Enter `tmux attach -t SESSION` this will attach you to an existing session
 
 ## More Terminology
 **Pane** is an a chunk of the current window/screen. You can have many panes in your current view of tmux and are also sometimes referred to as splits. Panes start with pane 1 in the top left, and auto change number based on placement.  
@@ -18,10 +21,8 @@ This will create a tmux session with your userid as the session id (you'll see y
 ## Most Commonly Used Commands
 I try to keep all of my commands able to be entered with 1 hand
 
-***
-
-Command | Short Description | Example Use Case
---- | --- | ---
+| Command| Short Description | Example Use Case |
+| :------|:------------------| :----------------|
 `PREFIX+c` | Create a new Window | _Want a unique window to split up/separate work visually?_  
 `PREFIX+,` | Rename the current window | _By default, new windows are named after the shell, you can name them so you can more easily identify them._  
 `PREFIX+v` | Create a new Vertical Split | _Want to Split the current window Vertically? This allows you to view 2 or more things at the same time._  
@@ -32,3 +33,11 @@ Command | Short Description | Example Use Case
 `PREFIX+z` | Toggle Zoom of Selected Pane | _This will "zoom" a pane to full screen, helpful if a single pane is very small (many of them open) or if you want to copy over 1 line out of a pane_  
 `PREFIX+s` | Start "Synchronization" | _Open 2+ panes and want to type something into all of them? This is your command!_  
 `PREFIX+S` | Stop "Synchronization" | _Are you typing into all panes and want it to stop? This is your command!_  
+`PREFIX+d` | Detach from existing session | _Don't want to use tmux anymore? But still want to keep the session around? Then just detach and reattach later!_  
+`PREFIX+`:arrow_up: | Move Window Left | _Need to rearrange your windows? This will move it to the Left 1 space_ 
+`PREFIX+`:arrow_down: | Move Window Right | _Need to rearrange your windows? This will move it to the Right 1 space_  
+`PREFIX+`:arrow_left: | Switch Window Left | _Need to switch your active window? This will switch active window to the Left 1 space_  
+`PREFIX+`:arrow_right: | Switch Window Right | _Need to switch your active window? This will switch active window to the Right 1 space_  
+`PREFIX+(` | Goto Previous Session | _Details Coming Soon :: TMux Builtin :: Subject To ReAssign_  
+`PREFIX+)` | Goto Next Session | _Details Coming Soon :: TMux Builtin :: Subject To ReAssign_  
+`PREFIX+L` | Goto Last Session | _Details Coming Soon :: TMux Builtin :: Subject To ReAssign_  
